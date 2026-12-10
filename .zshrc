@@ -184,3 +184,6 @@ fi
 
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Лимит открытых файлов
+ulimit -n 65536

@@ -22,6 +22,8 @@ shell-integration-features = no-cursor
 
 window-theme = ghostty
 
+macos-option-as-alt = left
+
 # This is the configuration file for Ghostty.
 #
 # This template file has been automatically created at the following

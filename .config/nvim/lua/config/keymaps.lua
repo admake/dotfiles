@@ -1,7 +1,3 @@
--- Keymaps are automatically loaded on the VeryLazy event
--- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
-
--- Add any additional keymaps here
 -- Копировать выделенное в системный буфер
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to System Clipboard" })
 -- Вырезать выделенное в системный буфер
@@ -9,15 +5,19 @@ vim.keymap.set({ "n", "v" }, "<leader>d", '"+d', { desc = "Cut to System Clipboa
 -- Вставить из системного буфера
 vim.keymap.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from System Clipboard" })
 
--- ГАРАНТИРОВАННОЕ ОТКЛЮЧЕНИЕ СПЛИТОВ
--- Это удаляет сами "исходники", которые langmapper пытается переводить
+-- Гарантированное отключение стандартных сплитов
 vim.keymap.del("n", "<leader>|")
 vim.keymap.del("n", "<leader>-")
 vim.keymap.del("n", "<leader>_")
 
--- Теперь, когда <leader>| свободен, назначаем Grep вручную.
--- Используем vim.keymap.set, так как langmapper.hack_get_keymap()
--- всё равно его перехватит и сделает перевод для ru-раскладки.
-vim.keymap.set("n", "<leader>/", function()
-  require("snacks").picker.grep()
-end, { desc = "Grep (Root Dir)" })
+-- Поиск по тексту в проекте через основной пикер fzf-lua
+vim.keymap.set("n", "<leader>/", "<cmd>FzfLua live_grep<cr>", { desc = "Grep (Root Dir)" })
+
+-- Очистка подсветки поиска и всех мультикурсоров (Neovim 0.13+) по Esc
+vim.keymap.set("n", "<Esc>", function()
+  vim.cmd("nohlsearch")
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear search and multicursors" })
+
+-- Перевод всех глобальных маппингов для русской раскладки (строго в самом конце файла)
+require("langmapper").automapping({ global = true, buffer = false })

@@ -15,10 +15,9 @@ vim.opt.spelllang = { "en_us", "ru" } -- языки для проверки ор
 local function escape(str)
   return str:gsub('([\\;," ])', "\\%1")
 end
-local ru = "ёйцукенгшщзхъфывапролджэячсмитьбю"
-  .. "ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ"
--- .. ".,"
-local en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,." .. '~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>' -- [[ .. "/?" ]]
+local ru = "ёйцукенгшщзхъфывапролджэячсмитьбю."
+  .. "ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ,"
+local en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,./" .. '~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>?'
 vim.opt.langmap = escape(ru) .. ";" .. escape(en)
 
 --------------------------------------------------------------------------------
@@ -65,6 +64,21 @@ for ru_char, en_char in pairs(ru_to_en) do
   end, { expr = true, replace_keycodes = false })
 end
 
+-- Нативное отслеживание изменений файлов на диске (Neovim 0.13+ FSEvents)
+vim.opt.autoread = true
+
+-- Запрашивать подтверждение вместо тихой перезаписи, если файл изменён и в Nvim, и на диске
+vim.api.nvim_create_autocmd("FileChangedShell", {
+  group = vim.api.nvim_create_augroup("native_autoread_notify", { clear = true }),
+  callback = function()
+    vim.notify("FileChanged", vim.log.levels.INFO)
+  end,
+})
+
 -- In case you don't want to use `:LazyExtras`,
 -- then you need to set the option below.
-vim.g.lazyvim_picker = "snacks"
+vim.g.lazyvim_picker = "fzf"
+
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_node_provider = 0

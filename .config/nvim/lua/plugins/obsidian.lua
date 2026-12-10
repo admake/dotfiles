@@ -6,9 +6,9 @@ return {
       "ibhagwan/fzf-lua",
       "godlygeek/tabular",
     },
-    keys = { { "<leader>o", ":Obsidian<CR>", { desc = "Obsidian picker" } } },
+    keys = { { "<leader>o", "<cmd>Obsidian<cr>", desc = "Obsidian picker" } },
     opts = {
-      picker = { name = "snacks.picker" },
+      picker = { name = "fzf-lua" },
       ui = { enable = false },
       legacy_commands = false,
       workspaces = {
@@ -36,13 +36,6 @@ return {
       --  * "current_dir" - put new notes in same directory as the current buffer.
       --  * "notes_subdir" - put new notes in the default notes subdirectory.
       new_notes_location = "notes_subdir",
-
-      -- completion = {
-      --   blink = true,
-      --   nvim_cmp = false,
-      --   -- Trigger completion at 2 chars.
-      --   min_chars = 2,
-      -- },
 
       attachments = {
         -- The default folder to place images in via `:ObsidianPasteImg`.

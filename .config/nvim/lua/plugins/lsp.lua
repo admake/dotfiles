@@ -1,49 +1,57 @@
 return {
-  { "mason-org/mason.nvim", event = "VeryLazy", cmd = "Mason", build = ":MasonUpdate" },
   {
-    "mason-org/mason-lspconfig.nvim",
-    event = "VeryLazy",
-    dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        rumdl = {
+          -- Отдаем форматирование в conform.nvim (цепочка prettierd -> rumdl),
+          -- оставляя за LSP только подсветку ошибок и Code Actions
+          on_attach = function(client)
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+          end,
+        },
+      },
+    },
   },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
-    event = "VeryLazy",
     dependencies = { "mason-org/mason.nvim" },
     opts = {
       ensure_installed = {
+        -- Shell
         "bash-language-server",
-        "black",
-        "diagnostic-languageserver",
-        "dockerfile-language-server",
-        "editorconfig-checker",
-        "efm",
-        "eslint-lsp",
-        "eslint_d",
-        "jq",
-        "js-debug-adapter",
-        "json-lsp",
-        "lua-language-server",
-        "markdownlint",
-        "markdownlint-cli2",
-        "marksman",
-        "prettier",
-        "prettierd",
-        "python-lsp-server",
-        "ruff",
         "shellcheck",
         "shfmt",
+        -- Lua / Vim
+        "lua-language-server",
         "stylua",
-        "typescript-language-server",
         "vim-language-server",
         "vint",
-        "xmlformatter",
+        -- Web / JSON / YAML / XML
+        "prettierd",
+        "eslint_d",
+        "json-lsp",
+        "jq",
         "yaml-language-server",
         "yamllint",
+        "xmlformatter",
+        -- Markdown
+        "marksman",
+        "rumdl",
+        -- Python
+        "pyright",
+        "ruff",
+        -- Docker & Misc
+        "dockerfile-language-server",
+        "docker-compose-language-service",
+        "hadolint",
+        "editorconfig-checker",
       },
       auto_update = false,
       run_on_start = true,
       start_delay = 1000,
     },
   },
-  { "bullets-vim/bullets.vim", event = "VeryLazy", ft = { "markdown", "text" } },
+  { "bullets-vim/bullets.vim", ft = { "markdown", "text" } },
 }

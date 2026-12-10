@@ -1,16 +1,31 @@
 return {
-  "folke/snacks.nvim",
-  opts = {
-    bigfile = { enabled = true },
-    dashboard = { enabled = true },
-    indent = { enabled = true },
-    input = { enabled = true },
-    notifier = { enabled = true },
-    picker = { enabled = true, hidden = true },
-    scope = { enabled = true },
-    scroll = { enabled = false },
-    statuscolumn = { enabled = true }, -- we set this in options.lua
-    toggle = { map = LazyVim.safe_keymap_set },
-    words = { enabled = true },
+  {
+    "folke/snacks.nvim",
+    opts = {
+      bigfile = { enabled = true },
+      dashboard = {
+        enabled = true,
+        preset = {
+          header = [[
+  ██████████   █████   █████████  █████   ████ █████   █████ ██████████   █████████   ██████████
+▒▒███▒▒▒▒███ ▒▒███   ███▒▒▒▒▒███▒▒███   ███▒ ▒▒███   ▒▒███ ▒▒███▒▒▒▒▒█  ███▒▒▒▒▒███ ▒▒███▒▒▒▒███
+ ▒███   ▒▒███ ▒███  ███     ▒▒▒  ▒███  ███    ▒███    ▒███  ▒███  █ ▒  ▒███    ▒███  ▒███   ▒▒███
+ ▒███    ▒███ ▒███ ▒███          ▒███████     ▒███████████  ▒██████    ▒███████████  ▒███    ▒███
+ ▒███    ▒███ ▒███ ▒███          ▒███▒▒███    ▒███▒▒▒▒▒███  ▒███▒▒█    ▒███▒▒▒▒▒███  ▒███    ▒███
+ ▒███    ███  ▒███ ▒▒███     ███ ▒███ ▒▒███   ▒███    ▒███  ▒███ ▒   █ ▒███    ▒███  ▒███    ███
+ ██████████   █████ ▒▒█████████  █████ ▒▒████ █████   █████ ██████████ █████   █████ ██████████
+▒▒▒▒▒▒▒▒▒▒   ▒▒▒▒▒   ▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒   ▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒]],
+        },
+      },
+      indent = { enabled = true },
+      input = { enabled = true },
+      notifier = { enabled = true },
+      picker = { enabled = false }, -- Отключено, так как используется fzf-lua
+      scope = { enabled = true },
+      scroll = { enabled = false },
+      statuscolumn = { enabled = true },
+      toggle = { map = LazyVim.safe_keymap_set },
+      words = { enabled = true },
+    },
   },
 }

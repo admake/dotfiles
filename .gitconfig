@@ -1,0 +1,78 @@
+[include]
+    path = ~/.gitconfig.local
+
+[core]
+    quotepath = false
+    excludesfile = ~/.gitignore_global
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+    side-by-side = true
+    line-numbers = true
+    hyperlinks = true
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+
+[rebase]
+    autoSquash = true
+
+[fetch]
+    prune = true
+
+[rerere]
+    enabled = true
+
+[commit]
+    gpgsign = true
+
+[gpg]
+    program = gpg
+
+[credential]
+    helper = osxkeychain
+
+[grep]
+    extendedRegexp = true
+    patternType = extended
+
+[alias]
+    hist = log --graph --pretty=my
+
+[pretty]
+    my = format:%C(yellow)%h %C(cyan)%ad%Creset | %s %C(bold magenta)%d %C(dim green)[%an]
+
+[log]
+    date = format-local:%F %R
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    tool = nvimdiff
+
+[difftool]
+    prompt = false
+
+[difftool "nvimdiff"]
+    cmd = nvim -d "$LOCAL" "$REMOTE"
+
+[merge]
+    tool = nvim
+    conflictstyle = zdiff3
+
+[mergetool "nvim"]
+    cmd = nvim -d "$LOCAL" "$REMOTE" "$MERGED"
+
+[filter "lfs"]
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+

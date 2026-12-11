@@ -110,6 +110,38 @@ return {
         return tostring(os.date("%Y-%m-%d")) .. "-" .. suffix
       end,
     },
+    config = function(_, opts)
+      local fzf = require("fzf-lua")
+      local orig_fzf_exec = fzf.fzf_exec
+
+      -- Разделяем длинный prompt на верхний заголовок (title) и нижнюю подсказку (footer)
+      fzf.fzf_exec = function(contents, exec_opts)
+        exec_opts = exec_opts or {}
+        if exec_opts.prompt and #exec_opts.prompt > 15 then
+          -- Очищаем от UTF-8 стрелки "❯", ">" и пробелов по краям
+          local clean = exec_opts.prompt:gsub("❯", ""):gsub(">", ""):gsub("^%s+", ""):gsub("%s+$", "")
+          -- Разбиваем по первому разделителю "|"
+          local title, hints = clean:match("^([^|]+)%s*|%s*(.+)$")
+
+          local win_opts = {
+            title = " " .. (title or clean):gsub("%s+$", "") .. " ",
+            title_pos = "left",
+          }
+
+          -- Если после "|" были подсказки хоткеев — выводим их в нижнюю рамку окна
+          if hints and hints ~= "" then
+            win_opts.footer = " " .. hints .. " "
+            win_opts.footer_pos = "center"
+          end
+
+          exec_opts.winopts = vim.tbl_deep_extend("force", exec_opts.winopts or {}, win_opts)
+          exec_opts.prompt = " "
+        end
+        return orig_fzf_exec(contents, exec_opts)
+      end
+
+      require("obsidian").setup(opts)
+    end,
   },
   {
     "MeanderingProgrammer/render-markdown.nvim",

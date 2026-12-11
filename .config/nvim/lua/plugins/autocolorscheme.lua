@@ -1,7 +1,18 @@
 return {
+  { "folke/tokyonight.nvim", enabled = false },
+  { "catppuccin/nvim", name = "catppuccin", enabled = false },
+  -- Указываем LazyVim тему по умолчанию вместо удалённой tokyonight
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "rose-pine-moon",
+    },
+  },
   {
     "rose-pine/neovim",
     name = "rose-pine",
+    lazy = false,
+    priority = 1000,
     opts = {
       styles = {
         bold = true,

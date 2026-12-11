@@ -25,3 +25,15 @@ vim.api.nvim_create_autocmd("TextChangedI", {
     end
   end,
 })
+
+-- Синхронизация светлой/тёмной темы (background) с удалённым сервером при работе по :connect
+vim.api.nvim_create_autocmd("OptionSet", {
+  group = vim.api.nvim_create_augroup("sync_remote_background", { clear = true }),
+  pattern = "background",
+  callback = function()
+    -- Если мы подключены к удалённому серверу, передаём ему новое значение background
+    if vim.env.SSH_CONNECTION then
+      vim.cmd("colorscheme default")
+    end
+  end,
+})

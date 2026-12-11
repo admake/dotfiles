@@ -2,6 +2,9 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
+-- Принудительно включаем truecolor (особенно важно для удалённых сессий :connect, где $TERM=unknown)
+vim.opt.termguicolors = true
+
 -- Default clipboard buffer
 vim.opt.clipboard = ""
 
@@ -75,6 +78,17 @@ vim.api.nvim_create_autocmd("FileChangedShell", {
   end,
 })
 
+-- Гарантируем поддержку UTF-8 (особенно важно при удалённом подключении по SSH на NAS)
+if not (vim.env.LANG or ""):lower():match("utf%-?8") then
+  vim.env.LANG = "en_US.UTF-8"
+  vim.env.LC_ALL = "en_US.UTF-8"
+end
+
+-- Добавляем /usr/local/bin в PATH для удалённых хостов (Synology DSM)
+if vim.env.SSH_CONNECTION and not (vim.env.PATH or ""):find("/usr/local/bin", 1, true) then
+  vim.env.PATH = "/usr/local/bin:" .. (vim.env.PATH or "")
+end
+
 -- In case you don't want to use `:LazyExtras`,
 -- then you need to set the option below.
 vim.g.lazyvim_picker = "fzf"
@@ -82,3 +96,4 @@ vim.g.lazyvim_picker = "fzf"
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
+vim.g.loaded_python3_provider = 0

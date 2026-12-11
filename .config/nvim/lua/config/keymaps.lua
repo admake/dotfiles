@@ -10,6 +10,11 @@ vim.keymap.del("n", "<leader>|")
 vim.keymap.del("n", "<leader>-")
 vim.keymap.del("n", "<leader>_")
 
+-- Встроенный Remote-SSH (Neovim 0.13+)
+vim.keymap.set("n", "<leader>rc", ":connect ", { desc = "Remote: Connect to SSH host" })
+vim.keymap.set("n", "<leader>rd", "<cmd>detach!<cr>", { desc = "Remote: Detach session" })
+vim.keymap.set("n", "<leader>re", "<cmd>edit ~/.ssh/config<cr>", { desc = "Remote: Edit SSH config" })
+
 -- Поиск по тексту в проекте через основной пикер fzf-lua
 vim.keymap.set("n", "<leader>/", "<cmd>FzfLua live_grep<cr>", { desc = "Grep (Root Dir)" })
 

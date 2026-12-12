@@ -3,7 +3,6 @@
 #   mkdir -p ~/.zsh ~/.cache
 #   rumdl completions zsh > ~/.zsh/_rumdl
 #   kubectl completion zsh > ~/.zsh/_kubectl
-#   volta completions zsh > ~/.zsh/_volta
 #   bw completion --shell zsh > ~/.zsh/_bitwarden
 #   glow completion zsh > ~/.zsh/_glow
 #   bat --completion zsh > ~/.zsh/_bat
@@ -25,12 +24,10 @@ fi
 
 # Уникальные записи в PATH (защита от дублей при source ~/.zshrc)
 typeset -U path PATH
-export VOLTA_HOME="$HOME/.volta"
 export BUN_INSTALL="$HOME/.bun"
 
 path=(
   "$HOME/.local/bin"
-  "$VOLTA_HOME/bin"
   "$BUN_INSTALL/bin"
   "/usr/local/opt/curl/bin"
   $path

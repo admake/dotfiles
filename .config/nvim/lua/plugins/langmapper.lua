@@ -6,6 +6,8 @@ return {
     local lm = require("langmapper")
     lm.setup({
       map_all_ctrl = true,
+      -- Включаем автоматическую настройку встроенного langmap силами самого плагина
+      use_layouts = { "ru" },
       default_layout = [[ABCDEFGHIJKLMNOPQRSTUVWXYZ<>:"{}~?abcdefghijklmnopqrstuvwxyz,.;'[]`/]],
       layouts = {
         ru = {
@@ -17,7 +19,6 @@ return {
 
     lm.hack_get_keymap()
 
-    -- Допереводим все отложенные маппинги плагинов после загрузки LazyVim
     vim.api.nvim_create_autocmd("User", {
       pattern = "VeryLazy",
       once = true,
@@ -26,7 +27,6 @@ return {
       end,
     })
 
-    -- Допереводим локальные маппинги буфера при подключении LSP (gd, gr, <leader>ca и др.)
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function(ev)
         vim.schedule(function()

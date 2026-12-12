@@ -15,13 +15,13 @@ vim.o.winborder = "rounded"
 vim.opt.spelllang = { "en_us", "ru" } -- языки для проверки орфографии
 
 -- Настройка langmap для русской раскладки
-local function escape(str)
-  return str:gsub('([\\;," ])', "\\%1")
-end
-local ru = "ёйцукенгшщзхъфывапролджэячсмитьбю."
-  .. "ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ,"
-local en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,./" .. '~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>?'
-vim.opt.langmap = escape(ru) .. ";" .. escape(en)
+-- local function escape(str)
+--   return str:gsub('([\\;," ])', "\\%1")
+-- end
+-- local ru = "ёйцукенгшщзхъфывапролджэячсмитьбю."
+--   .. "ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ,"
+-- local en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,./" .. '~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>?'
+-- vim.opt.langmap = escape(ru) .. ";" .. escape(en)
 
 --------------------------------------------------------------------------------
 -- АВТОМАТИЧЕСКАЯ РАСКЛАДКА ДЛЯ КОМАНДНОГО РЕЖИМА (:)

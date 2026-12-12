@@ -14,10 +14,24 @@ return {
     lazy = false,
     priority = 1000,
     opts = {
+      variant = "auto",
+      dark_variant = "moon",
       styles = {
         bold = true,
         italic = true,
         transparency = true,
+      },
+      highlight_groups = {
+        Normal = { bg = "none" },
+        NormalNC = { bg = "none" },
+        NormalFloat = { bg = "none" },
+        FloatBorder = { bg = "none" },
+        FloatTitle = { bg = "none" },
+        SignColumn = { bg = "none" },
+        StatusLine = { bg = "none" },
+        StatusLineNC = { bg = "none" },
+        WinBar = { bg = "none" },
+        WinBarNC = { bg = "none" },
       },
     },
   },
@@ -30,12 +44,12 @@ return {
       update_interval = 250,
 
       set_dark_mode = function()
-        -- vim.opt.background = "dark"
+        vim.opt.background = "dark"
         vim.cmd("colorscheme rose-pine-moon")
       end,
 
       set_light_mode = function()
-        -- vim.opt.background = "light"
+        vim.opt.background = "light"
         vim.cmd("colorscheme rose-pine-dawn")
       end,
     },

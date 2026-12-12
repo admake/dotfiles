@@ -12,7 +12,8 @@ font-size = 17
 bold-is-bright = true
 
 # Use native macOS liquid glass blur
-background-blur = macos-glass-regular
+background-blur = 20
+# background-blur = macos-glass-regular
 # background-blur = macos-glass-clear
 
 # Adjust the opacity (lower = more glass-like)

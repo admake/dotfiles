@@ -13,7 +13,23 @@
     navigate = true
     side-by-side = true
     line-numbers = true
+    keep-plus-minus-markers = true
     hyperlinks = true
+    detect-dark-light = auto
+    true-color = auto
+    syntax-theme = ansi
+    zero-style = syntax
+    plus-style = green normal
+    plus-non-emph-style = syntax normal
+    plus-emph-style = green normal bold
+    plus-empty-line-marker-style = normal
+    minus-style = red normal
+    minus-non-emph-style = syntax normal
+    minus-emph-style = red normal bold
+    minus-empty-line-marker-style = normal
+    line-numbers-plus-style = green normal
+    line-numbers-minus-style = red normal
+    line-fill-method = spaces
 
 [pull]
     rebase = true

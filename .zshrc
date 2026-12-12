@@ -63,16 +63,18 @@ export EDITOR="${SSH_CONNECTION:+vim}"
 export EDITOR="${EDITOR:-nvim}"
 export SSH_KEY_PATH="$HOME/.ssh/rsa_id"
 
-# Умный пейджер moor для длинного вывода и логов
 if command -v moor &>/dev/null; then
   export PAGER="moor"
-  export MOOR="--statusbar=bold --no-linenumbers"
+  export MOOR="--no-linenumbers"
 fi
 
-# Цветные man-страницы с подсветкой синтаксиса через bat
 if command -v bat &>/dev/null; then
-  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export BAT_THEME="ansi"
+  export BAT_PAGER="less -RF"
+  export DELTA_PAGER="less -RF"
+  export MANPAGER="sh -c 'col -bx | bat -l man -p --paging=always --pager=\"less -RF\"'"
   export MANROFFOPT="-c"
+  export BAT_STYLE="numbers,changes,header"
 fi
 
 ulimit -n 65536
@@ -160,7 +162,7 @@ fi
 #          FZF НАСТРОЙКИ (с eza и bat)
 # =======================================
 export FZF_DEFAULT_COMMAND='rg --files --hidden --follow --glob "!.git/*"'
-export FZF_DEFAULT_OPTS="--height 100% --border"
+export FZF_DEFAULT_OPTS="--height 100% --border --color=bg:-1,gutter:-1,preview-bg:-1,fg:-1,fg+:7:bold,bg+:0,hl:3,hl+:3,info:6,prompt:5,pointer:5,marker:1,spinner:3,header:4"
 export FZF_COMPLETION_PATH_OPTS='--walker file,dir,follow,hidden'
 export FZF_COMPLETION_DIR_OPTS='--walker dir,follow,hidden'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"

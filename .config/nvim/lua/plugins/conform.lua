@@ -37,7 +37,8 @@ return {
 
       opts.formatters = vim.tbl_deep_extend("force", opts.formatters or {}, {
         shfmt = {
-          append_args = { "-i", "2" },
+          -- Без -i и других printer-флагов, чтобы shfmt читал ~/.editorconfig
+          args = { "-filename", "$FILENAME" },
         },
       })
     end,

@@ -18,8 +18,8 @@
 # =======================================
 if [[ ! -f "$HOME/.cache/brew-shellenv.zsh" ]]; then
   mkdir -p "$HOME/.cache"
-  /opt/homebrew/bin/brew shellenv >"$HOME/.cache/brew-shellenv.zsh" 2>/dev/null ||
-    /usr/local/bin/brew shellenv >"$HOME/.cache/brew-shellenv.zsh" 2>/dev/null
+  /opt/homebrew/bin/brew shellenv > "$HOME/.cache/brew-shellenv.zsh" 2> /dev/null \
+    || /usr/local/bin/brew shellenv > "$HOME/.cache/brew-shellenv.zsh" 2> /dev/null
 fi
 [[ -f "$HOME/.cache/brew-shellenv.zsh" ]] && source "$HOME/.cache/brew-shellenv.zsh"
 
@@ -49,7 +49,7 @@ fi
 # =======================================
 #          ТЕМА: STARSHIP
 # =======================================
-if command -v starship &>/dev/null; then
+if command -v starship &> /dev/null; then
   eval "$(starship init zsh)"
 else
   PROMPT='%F{green}%n@%m %F{blue}%~%f %# '
@@ -63,12 +63,12 @@ export EDITOR="${SSH_CONNECTION:+vim}"
 export EDITOR="${EDITOR:-nvim}"
 export SSH_KEY_PATH="$HOME/.ssh/rsa_id"
 
-if command -v moor &>/dev/null; then
+if command -v moor &> /dev/null; then
   export PAGER="moor"
   export MOOR="--no-linenumbers"
 fi
 
-if command -v bat &>/dev/null; then
+if command -v bat &> /dev/null; then
   export BAT_THEME="ansi"
   export BAT_PAGER="less -RF"
   export DELTA_PAGER="less -RF"
@@ -189,7 +189,7 @@ export FZF_CTRL_R_OPTS="
 # =======================================
 #      ЛЕНИВЫЕ ЗАГРУЗКИ (через zsh-defer)
 # =======================================
-if command -v fzf &>/dev/null; then
+if command -v fzf &> /dev/null; then
   zsh-defer -c 'source <(fzf --zsh)'
 elif [[ -f ~/.fzf.zsh ]]; then
   zsh-defer source ~/.fzf.zsh
@@ -199,19 +199,19 @@ fi
 [[ -f "$HOME/.iterm2_shell_integration.zsh" ]] && zsh-defer source "$HOME/.iterm2_shell_integration.zsh"
 zsh-defer -c 'autoload -Uz zmv'
 
-if command -v vault &>/dev/null; then
+if command -v vault &> /dev/null; then
   zsh-defer -c '
     autoload -U +X bashcompinit && bashcompinit
     complete -o nospace -C "$(command -v vault)" vault
   '
 fi
 
-command -v am &>/dev/null && zsh-defer -c 'eval "$(am init zsh)"'
-command -v typo &>/dev/null && zsh-defer -c 'eval "$(typo init zsh)"'
+command -v am &> /dev/null && zsh-defer -c 'eval "$(am init zsh)"'
+command -v typo &> /dev/null && zsh-defer -c 'eval "$(typo init zsh)"'
 
 # ВАЖНО: zsh-syntax-highlighting идёт ПОСЛЕДНИМ из плагинов, меняющих ZLE
-[[ -f "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
-  zsh-defer source "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -f "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] \
+  && zsh-defer source "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # =======================================
 #          ПРОКСИ

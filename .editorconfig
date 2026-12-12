@@ -15,6 +15,15 @@ indent_size = 4
 
 [*.{lua,sh,bash,zsh,js,jsx,ts,tsx,json,jsonc,yml,yaml,toml,xml,html,css,scss}]
 indent_size = 2
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
+
+[{.zshrc,.zshenv,.zprofile,.zlogin,.zlogout,.bashrc,.bash_profile,.bash_aliases,.profile,**/bin/*}]
+indent_size = 2
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
 
 [Dockerfile*]
 indent_size = 2

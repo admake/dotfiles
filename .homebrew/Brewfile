@@ -1,12 +1,9 @@
 tap "bloznelis/tap"
-tap "gromgit/fuse"
 tap "homebrew/core"
 tap "sassman/tap"
 tap "throneproj/tap"
 tap "william-ger/typer", "https://github.com/William-Ger/homebrew-typer"
 tap "yuluo-yx/typo", "https://github.com/yuluo-yx/typo"
-# Cryptographic recipes and primitives for Python
-brew "cryptography"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Modern, maintained replacement for ls
@@ -43,14 +40,10 @@ brew "mermaid-cli"
 brew "moor"
 # Media player based on MPlayer and mplayer2
 brew "mpv"
-# Incremental parsing library
-brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Shell command parallelization utility
 brew "parallel"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
 # Paste PNG into files
 brew "pngpaste"
 # Python version management
@@ -73,8 +66,6 @@ brew "yq"
 brew "zoxide"
 # Minimal, terminal based typing speed tester
 brew "bloznelis/tap/typioca", trusted: true
-# File system client based on SSH File Transfer Protocol
-brew "gromgit/fuse/sshfs-mac", trusted: true
 # Shell alias manager — manage aliases globally via profiles or per-project
 brew "sassman/tap/amoxide", trusted: true
 # Interactive TUI for amoxide — manage aliases and profiles visually
@@ -89,8 +80,6 @@ cask "font-iosevka"
 cask "gcloud-cli"
 # Open-source desktop AI agent
 cask "hermes-desktop"
-# File system integration
-cask "macfuse"
 # Cross-platform GUI proxy utility powered by sing-box
 cask "throneproj/tap/throne", trusted: true
 vscode "42crunch.vscode-openapi"

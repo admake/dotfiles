@@ -1,7 +1,6 @@
 {
   "trustedformulae": [
     "bloznelis/tap/typioca",
-    "gromgit/fuse/sshfs-mac",
     "https://github.com/yuluo-yx/typo/typo",
     "sassman/tap/amoxide",
     "sassman/tap/amoxide-tui",

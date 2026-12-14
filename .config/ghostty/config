@@ -1,6 +1,7 @@
 # Automatic dark/light switching
 # theme = dark:Nord,light:Nord Light
 theme = dark:Rose Pine Moon,light:Rose Pine Dawn
+window-theme = ghostty
 
 cursor-style = block
 cursor-style-blink = true
@@ -17,13 +18,16 @@ background-blur = 20
 # background-blur = macos-glass-clear
 
 # Adjust the opacity (lower = more glass-like)
-background-opacity = 0.9
+background-opacity = 0.8
 
 shell-integration-features = no-cursor
 
-window-theme = ghostty
-
 macos-option-as-alt = left
+
+# karabiner bind keymap
+keybind = global:ctrl+alt+super+shift+f19=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 70%
 
 # This is the configuration file for Ghostty.
 #

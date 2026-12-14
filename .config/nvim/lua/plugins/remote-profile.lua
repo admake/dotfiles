@@ -23,6 +23,7 @@ return {
   { "neovim/nvim-lspconfig", enabled = false },
   { "mfussenegger/nvim-lint", enabled = false },
   { "stevearc/conform.nvim", enabled = false },
+  { "rachartier/tiny-inline-diagnostic.nvim", enabled = false },
 
   -- Отключаем Obsidian, Markdown-рендеринг и заметки
   { "obsidian-nvim/obsidian.nvim", enabled = false },
@@ -32,7 +33,7 @@ return {
   -- Отключаем десктопные и тяжёлые UI-плагины
   { "glacambre/firenvim", enabled = false },
   { "sphamba/smear-cursor.nvim", enabled = false },
-  { "mistweaverco/kulala.nvim", enabled = false },
   { "hedyhli/outline.nvim", enabled = false },
   { "smjonas/inc-rename.nvim", enabled = false },
+  { "olimorris/codecompanion.nvim", enabled = false },
 }

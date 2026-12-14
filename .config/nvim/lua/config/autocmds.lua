@@ -37,3 +37,43 @@ vim.api.nvim_create_autocmd("OptionSet", {
     end
   end,
 })
+
+-- Включаем подсветку Markdown для текстовых полей браузера в Firenvim
+if vim.g.started_by_firenvim then
+  vim.api.nvim_create_autocmd("BufEnter", {
+    group = vim.api.nvim_create_augroup("firenvim_markdown", { clear = true }),
+    pattern = "*.txt",
+    callback = function()
+      vim.bo.filetype = "markdown"
+    end,
+  })
+end
+
+-- Адаптивный размер Iosevka Nerd Font под размеры формы на странице в Firenvim
+if vim.g.started_by_firenvim then
+  local current_size = 16
+
+  local function fit_firenvim_font()
+    -- Оцениваем габариты фрейма в пикселях через текущую сетку и размер шрифта
+    local est_w = vim.o.columns * current_size * 0.52
+    local est_h = vim.o.lines * current_size * 1.25
+
+    -- Подбираем более крупный кегль под ширину и высоту поля
+    local by_width = math.floor(est_w / 26)
+    local by_height = math.floor(est_h / 5.5)
+    local target = math.max(13, math.min(20, math.min(by_width, by_height)))
+
+    -- Меняем guifont только при реальном изменении, чтобы не зациклить VimResized
+    if target ~= current_size then
+      current_size = target
+      vim.opt.guifont = string.format("Iosevka Nerd Font:h%d", target)
+    end
+  end
+
+  vim.api.nvim_create_autocmd({ "UIEnter", "VimResized" }, {
+    group = vim.api.nvim_create_augroup("firenvim_adaptive_font", { clear = true }),
+    callback = function()
+      vim.schedule(fit_firenvim_font)
+    end,
+  })
+end

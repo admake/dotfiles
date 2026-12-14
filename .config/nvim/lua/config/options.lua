@@ -97,3 +97,14 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
+
+-- Компактный интерфейс и базовый шрифт при запуске из браузера (Firenvim)
+if vim.g.started_by_firenvim then
+  vim.opt.guifont = "Iosevka Nerd Font:h16"
+  vim.opt.laststatus = 0
+  vim.opt.number = false
+  vim.opt.relativenumber = false
+  vim.opt.signcolumn = "no"
+  vim.opt.wrap = true
+  vim.opt.linebreak = true
+end

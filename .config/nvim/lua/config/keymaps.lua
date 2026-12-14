@@ -6,9 +6,9 @@ vim.keymap.set({ "n", "v" }, "<leader>d", '"+d', { desc = "Cut to System Clipboa
 vim.keymap.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from System Clipboard" })
 
 -- Гарантированное отключение стандартных сплитов
-vim.keymap.del("n", "<leader>|")
-vim.keymap.del("n", "<leader>-")
-vim.keymap.del("n", "<leader>_")
+-- vim.keymap.del("n", "<leader>|")
+-- vim.keymap.del("n", "<leader>-")
+-- vim.keymap.del("n", "<leader>_")
 
 -- Встроенный Remote-SSH (Neovim 0.13+)
 vim.keymap.set("n", "<leader>rc", ":connect ", { desc = "Remote: Connect to SSH host" })

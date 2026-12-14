@@ -26,6 +26,8 @@ return {
       end
 
       opts.formatters_by_ft = vim.tbl_deep_extend("force", opts.formatters_by_ft or {}, {
+        -- Убираем fish_indent, добавляемый LazyVim по умолчанию
+        fish = {},
         sh = { "shfmt" },
         bash = { "shfmt" },
         zsh = { "shfmt" },
@@ -40,7 +42,22 @@ return {
           -- Без -i и других printer-флагов, чтобы shfmt читал ~/.editorconfig
           args = { "-filename", "$FILENAME" },
         },
+        prettierd = {
+          -- В буферах Firenvim файл оканчивается на .txt, поэтому явно задаём парсер markdown
+          prepend_args = function(_, ctx)
+            if vim.bo[ctx.buf].filetype == "markdown" and not ctx.filename:match("%.mdx?$") then
+              return { "--stdin-filepath", "stdin.md" }
+            end
+            return {}
+          end,
+        },
       })
+
+      -- Удаляем кастомные определения форматтеров из LazyVim lang.markdown,
+      -- чтобы conform.nvim не проверял их в :ConformInfo
+      opts.formatters["fish_indent"] = nil
+      opts.formatters["markdown-toc"] = nil
+      opts.formatters["markdownlint-cli2"] = nil
     end,
   },
 }
